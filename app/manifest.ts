@@ -9,23 +9,23 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#f8fafc",
-    theme_color: "#312e81",
+    background_color: "#f5f7f5",
+    theme_color: "#ffffff",
     icons: [
       {
-        src: "/mileage-tracker-pro-icon-192.png",
+        src: "/road-mark-192.png",
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/mileage-tracker-pro-icon-512.png",
+        src: "/road-mark-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/mileage-tracker-pro-icon-180.png",
+        src: "/road-mark-180.png",
         sizes: "180x180",
         type: "image/png",
         purpose: "any",

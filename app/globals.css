@@ -4,25 +4,32 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --ink: #142f2a;
+  --pine: #076653;
+  --pine-dark: #064f41;
+  --mist: #e5f4ec;
+  --subtle: #586d67;
+  --line: #dde5e1;
+  --paper: #f5f7f5;
+  --background: #fff;
+  --foreground: var(--ink);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: var(--pine);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: var(--subtle);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: var(--line);
+  --input: #cbd8d2;
+  --ring: #14816c;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -75,7 +82,14 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-montserrat);
+  --font-sans: var(--font-dm-sans), "Helvetica Neue", sans-serif;
+  --color-ink: var(--ink);
+  --color-pine: var(--pine);
+  --color-pine-dark: var(--pine-dark);
+  --color-mist: var(--mist);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -125,29 +139,148 @@
     font-family: var(--font-sans);
   }
 
-  /* Add iOS safe area support for Dynamic Island/notch */
-  .pt-safe-or-4 {
-    padding-top: max(1rem, env(safe-area-inset-top));
+  button:not(:disabled), select:not(:disabled), summary {
+    cursor: pointer;
   }
 
-  /* Match the header's sm layout breakpoint; keep the inset on its opaque shell. */
-  @media (width < 40rem) {
-    .tracker-header {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
+  :where(button, a, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  :where(input, textarea, select) {
+    min-width: 0;
+  }
+
+  ::selection {
+    color: #102f28;
+    background-color: #ade9ca;
+  }
+}
+
+@layer components {
+  .workspace {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  }
+
+  .tracker-header {
+    padding-top: env(safe-area-inset-top, 0px);
+    background: white;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .panel {
+    @apply min-w-0 rounded-2xl border border-line bg-white;
+    box-shadow: 0 2px 5px rgb(18 51 42 / 0.025), 0 1px 2px rgb(18 51 42 / 0.025);
+  }
+
+  .action, .icon-btn {
+    @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-[10px] text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    min-height: 2.75rem;
+  }
+
+  .action {
+    @apply border border-transparent px-4 py-2;
+  }
+
+  .action-primary {
+    @apply bg-pine text-white hover:bg-pine-dark;
+    box-shadow: 0 1px 2px rgb(17 54 44 / 0.08);
+  }
+
+  .action-secondary {
+    @apply border-[#d5ded9] bg-white text-ink hover:border-[#b8ccc2] hover:bg-paper;
+    box-shadow: 0 1px 2px rgb(17 54 44 / 0.03);
+  }
+
+  .action-ghost, .icon-btn {
+    @apply text-subtle hover:bg-paper hover:text-ink;
+  }
+
+  .icon-btn {
+    @apply size-11;
+  }
+
+  .action-danger {
+    @apply border-red-200 bg-white text-red-700 hover:bg-red-50;
+  }
+
+  .action svg, .icon-btn svg {
+    @apply size-[18px] shrink-0;
+    stroke-width: 1.9px;
+  }
+
+  .field {
+    @apply flex min-w-0 flex-col gap-1.5 text-[13px] font-semibold text-ink;
+  }
+
+  .control {
+    @apply block min-h-11 w-full min-w-0 appearance-none rounded-[10px] border border-input bg-white px-3 py-2 text-base font-normal text-ink outline-none transition-[border-color,box-shadow] placeholder:text-[#70807b] hover:border-[#a7bbb1] focus:border-pine focus:ring-3 focus:ring-pine/10 md:text-sm;
+  }
+
+  .control[type=date] {
+    line-height: 1.5rem;
+  }
+
+  .control::-webkit-date-and-time-value {
+    min-height: 1.5rem;
+    text-align: left;
+  }
+
+  .menu-surface {
+    @apply z-[60] rounded-xl border border-line bg-white p-1.5 text-sm text-ink shadow-xl shadow-ink/10 outline-none;
+    max-height: var(--radix-popper-available-height, calc(100dvh - 1.5rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .menu-item {
+    @apply flex min-h-10 cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium outline-none hover:bg-paper focus:bg-paper data-[highlighted]:bg-paper;
+  }
+
+  .menu-item svg {
+    @apply size-4 shrink-0;
+  }
+
+  .page-title {
+    @apply text-[1.875rem] leading-tight font-bold tracking-[-0.035em] sm:text-[2.125rem];
+  }
+
+  .section-title {
+    @apply text-lg font-bold tracking-[-0.03em];
+  }
+
+  .segment {
+    @apply inline-flex rounded-xl bg-[#edf1ef] p-1;
+  }
+
+  .segment button {
+    @apply flex min-h-9 flex-1 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold whitespace-nowrap text-subtle transition-colors hover:text-ink;
+  }
+
+  .segment button[aria-pressed=true] {
+    @apply bg-white text-pine shadow-sm;
+  }
+
+  @media (width >= 40rem) {
+    .workspace {
+      padding-inline: max(2rem, env(safe-area-inset-left)) max(2rem, env(safe-area-inset-right));
     }
   }
 
-  .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom);
+  @media (width < 40rem) {
+    .tracker-header {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    }
   }
+}
 
-  .pl-safe {
-    padding-left: env(safe-area-inset-left);
-  }
-
-  .pr-safe {
-    padding-right: env(safe-area-inset-right);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

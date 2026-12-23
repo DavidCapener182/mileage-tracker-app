@@ -1,24 +1,33 @@
-import { KpiCard } from "./kpi-card"
+import { RoadScene } from "@/components/road-scene"
+import { ClaimPeriodSwitcher } from "./claim-period-switcher"
+import { KpiCard, type Metric } from "./kpi-card"
 
-type KpiSummaryProps = {
-  miles: string
-  reimbursement: string
-  reimbursementRate?: string
-  chargeOut: string
-  trips: string
-}
-
-export function KpiSummary({ miles, reimbursement, reimbursementRate, chargeOut, trips }: KpiSummaryProps) {
+export function KpiSummary({
+  month,
+  onChange,
+  metrics,
+}: {
+  month: string
+  onChange: (month: string) => void
+  metrics: Metric[]
+}) {
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-      <KpiCard label="Miles this period" value={miles} />
-      <KpiCard
-        label="Your reimbursement"
-        value={reimbursement}
-        hint={reimbursementRate ? `Default: ${reimbursementRate} per mile` : undefined}
-      />
-      <KpiCard label="Company charge-out" value={chargeOut} hint="£0.25 per mile" />
-      <KpiCard label="Trips" value={trips} />
-    </div>
+    <section
+      className="relative isolate overflow-hidden rounded-[20px] bg-[#0d4138] p-4 text-white sm:p-7 lg:px-8"
+      aria-label="Claim summary"
+    >
+      <div className="absolute top-0 right-0 -z-10 h-[6.5rem] w-[54%] max-w-[28rem] [mask-image:linear-gradient(to_right,transparent,black_56%)] sm:h-full sm:w-[42%]">
+        <RoadScene
+          compact
+          className="size-full max-md:[mask-image:linear-gradient(to_top,transparent,black_38%)] sm:max-md:opacity-30"
+        />
+      </div>
+      <ClaimPeriodSwitcher month={month} onChange={onChange} />
+      <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 md:mt-7 md:w-[76%] md:grid-cols-[1.05fr_1.3fr_1.2fr_.6fr] md:gap-0 lg:w-[70%]">
+        {metrics.map((metric) => (
+          <KpiCard key={metric.label} {...metric} />
+        ))}
+      </dl>
+    </section>
   )
 }
